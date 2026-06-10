@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Prompt 智能寶庫</title>
+    <title>AI Prompt</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -13,14 +13,16 @@
     <style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
-            background-color: #f3f4f6; /* 網頁灰底 bg-gray-100 / bg-slate-50 混合感 */
+            background-color: #dbe3eb; /* 莫蘭迪低飽和藍色系 */
+            background-image: radial-gradient(at 0% 0%, rgba(225, 235, 245, 0.5) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(210, 222, 235, 0.3) 0px, transparent 50%);
         }
         /* 自定義捲軸樣式，讓提示詞內容框更好看 */
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f1f1;
+            background: #f1f5f9;
             border-radius: 4px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -35,14 +37,14 @@
 <body class="min-h-screen text-slate-800 flex flex-col pb-12">
 
     <!-- 頂部 Header 區塊 -->
-    <header class="w-full text-center pt-8 pb-4 px-4">
-        <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-wide flex items-center justify-center gap-2">
-            🚀 AI Prompt 智能寶庫
+    <header class="w-full text-center pt-10 pb-4 px-4">
+        <h1 class="text-4xl md:text-5xl font-black text-[#2e445c] tracking-wider">
+            AI Prompt
         </h1>
         <div class="mt-3 flex items-center justify-center">
             <a href="https://docs.google.com/spreadsheets/d/1pWZ87S_BLqfmqm7sOYhf7bvPAKSSPWLc3bkdZ4RKl44/edit?usp=sharing" 
                target="_blank" 
-               class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white border border-slate-200 hover:border-emerald-500 hover:text-emerald-600 rounded-full text-xs text-slate-500 shadow-sm transition-all duration-200">
+               class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white/80 backdrop-blur-sm border border-slate-200/60 hover:border-[#5a738e] hover:text-[#5a738e] rounded-full text-xs text-slate-500 shadow-sm transition-all duration-200">
                 <i class="fa-solid fa-file-excel text-emerald-600 text-sm"></i>
                 <span>開啟原始資料 Google Sheet</span>
             </a>
@@ -58,33 +60,33 @@
                 <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
             </div>
             <input type="text" id="searchInput" 
-                   class="w-full pl-11 pr-4 py-3 bg-white text-slate-800 placeholder-slate-400 border border-slate-200 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm md:text-base" 
+                   class="w-full pl-11 pr-4 py-3 bg-white text-slate-800 placeholder-slate-400 border border-slate-200/80 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-[#5a738e] focus:border-transparent transition-all text-sm md:text-base" 
                    placeholder="搜尋提示詞...">
         </div>
 
         <!-- 分類標籤 (Tab) -->
         <div class="flex flex-wrap justify-center gap-2.5 max-w-5xl mx-auto mb-10" id="tabsContainer">
             <!-- 動態生成 Tabs -->
-            <button class="tab-btn px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 bg-blue-600 text-white shadow-sm" data-category="全部">全部</button>
+            <button class="tab-btn px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 bg-[#5a738e] text-white shadow-sm" data-category="全部">全部</button>
         </div>
 
         <!-- 狀態與數據統計 -->
-        <div class="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div class="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#c8d4df] pb-4">
             <div class="flex items-center gap-2">
                 <span class="text-xl">🧠</span>
-                <h2 class="text-xl font-bold text-slate-800" id="sectionTitle">AI 協思</h2>
+                <h2 class="text-xl font-bold text-[#2e445c]" id="sectionTitle">AI 協思</h2>
                 <span id="dataStatusBadge" class="text-xs px-2 py-0.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded-md font-medium flex items-center gap-1">
                     <i class="fa-solid fa-cloud-arrow-down animate-pulse"></i> 載入中...
                 </span>
             </div>
-            <div class="text-xs md:text-sm text-slate-500 font-medium">
-                共找到 <span id="filteredCount" class="text-blue-600 font-bold">0</span> / <span id="totalCount" class="text-slate-700">0</span> 筆 Prompt
+            <div class="text-xs md:text-sm text-[#4e6275] font-medium">
+                共找到 <span id="filteredCount" class="text-[#2e445c] font-bold">0</span> / <span id="totalCount" class="text-slate-600">0</span> 筆 Prompt
             </div>
         </div>
 
         <!-- 卡片網格 Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="cardsGrid">
-            <!-- 骨架屏 / Loading -->
+            <!-- 骨架載入動畫 -->
             <div class="animate-pulse bg-white rounded-2xl p-6 shadow-sm border border-slate-100 min-h-[300px]">
                 <div class="h-4 bg-slate-200 rounded w-1/4 mb-4"></div>
                 <div class="h-6 bg-slate-200 rounded w-3/4 mb-4"></div>
@@ -114,7 +116,7 @@
     </main>
 
     <!-- 浮動通知 Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 pointer-events-none bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300 z-50">
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 pointer-events-none bg-slate-900/95 backdrop-blur-sm text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300 z-50">
         <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-xs">
             <i class="fa-solid fa-check"></i>
         </div>
@@ -124,14 +126,14 @@
         </div>
     </div>
 
-    <!-- 頁尾宣告 -->
-    <footer class="mt-16 text-center text-slate-400 text-xs">
-        <p>© 2026 AI Prompt 智能寶庫 · 打造最高效的 AI 協作體驗</p>
+    <!-- 頁尾 -->
+    <footer class="mt-20 text-center text-slate-400 text-xs">
+        <p>© 2026 AI Prompt · 精準、優雅、高效的提示工程</p>
     </footer>
 
     <!-- JavaScript 邏輯控制 -->
     <script>
-        // 本地預設備用資料 (完美對應截圖內容，避免 API 失敗或 CORS)
+        // 本地預設備用資料（完美還原截圖內容）
         const mockPrompts = [
             {
                 category: "內容創作",
@@ -155,6 +157,11 @@
             },
             {
                 category: "筆記精煉",
+                title: "書籍精煉",
+                prompt: "請對特定檔案或段落啟動深入拆解工作。提煉其中核心金句，並為每句話加上可落地的行動指南與潛在應用場景。"
+            },
+            {
+                category: "筆記精煉",
                 title: "提取練習",
                 prompt: "我剛讀完了關於 [填入具體段落標題] 的內容。現在請幫我進行深度研磨：\n\n1-底層邏輯拷問：針對這段內容的「運作原理」向我提問，測試我是否理解了「為什麼有效」，而非只是記住步驟。\n2-環境轉化：如果這段概念套用在目前主流的管理情境，會有什麼優缺點？"
             },
@@ -167,25 +174,10 @@
                 category: "內容創作",
                 title: "影片清理",
                 prompt: "你的角色是一位「內容結構化整理員」，不是編輯、不是評論者。\n\n我會提供一段約 4000 字的影片文字內容，請你在完全保留原作者語意與立場的前提下，進行「保留語意的濃縮」，將內容壓縮至約 2000 字。全文用繁體中文呈現。"
-            },
-            {
-                category: "程式應用",
-                title: "程式碼優化",
-                prompt: "你是一個資深的程式碼審查專家。請分析以下程式碼的效能、可讀性及潛在的 Bug，並提供優化後的版本及詳細的改進點說明。"
-            },
-            {
-                category: "簡報表達",
-                title: "簡報大綱設計",
-                prompt: "我想製作一份關於 [主題] 的 [時長] 分鐘簡報，聽眾為 [目標受眾]。請幫我規劃符合金字塔原理的簡報大綱、各頁關鍵訊息與視覺設計建議。"
-            },
-            {
-                category: "專案企劃",
-                title: "活動企劃書範本",
-                prompt: "請幫我擬定一份針對 [活動名稱] 的專案企劃書。包含：活動宗旨、目標對象、亮點規劃、推廣策略、預估效益以及甘特圖執行時程。"
             }
         ];
 
-        // 固定的分類列表（對應截圖中的 Pills）
+        // 固定的分類列表（對應截圖中的排版）
         const definedCategories = [
             "全部", "內容創作", "筆記精煉", "程式應用", "簡報表達", "程式生成", 
             "文本優化", "英文校正", "專案企劃", "圖片生成", "筆記整理", "資訊整理", "心智圖法"
@@ -208,48 +200,49 @@
         // Google Sheet CSV API 網址 (公開試算表通用導出)
         const sheetCsvUrl = "https://docs.google.com/spreadsheets/d/1pWZ87S_BLqfmqm7sOYhf7bvPAKSSPWLc3bkdZ4RKl44/gviz/tq?tqx=out:csv";
 
-        // 分類對應的標籤顏色風格 (優雅粉嫩色系)
+        // 分類標籤顏色（莫蘭迪低飽和粉色系，不顯刺眼，與背景和諧統一）
         const categoryColorMap = {
-            "內容創作": { bg: "bg-blue-50 text-blue-600 border border-blue-200" },
-            "筆記精煉": { bg: "bg-purple-50 text-purple-600 border border-purple-200" },
-            "程式應用": { bg: "bg-emerald-50 text-emerald-600 border border-emerald-200" },
-            "簡報表達": { bg: "bg-amber-50 text-amber-600 border border-amber-200" },
-            "程式生成": { bg: "bg-cyan-50 text-cyan-600 border border-cyan-200" },
-            "文本優化": { bg: "bg-indigo-50 text-indigo-600 border border-indigo-200" },
-            "英文校正": { bg: "bg-teal-50 text-teal-600 border border-teal-200" },
-            "專案企劃": { bg: "bg-rose-50 text-rose-600 border border-rose-200" },
-            "圖片生成": { bg: "bg-violet-50 text-violet-600 border border-violet-200" },
-            "筆記整理": { bg: "bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200" },
-            "資訊整理": { bg: "bg-orange-50 text-orange-600 border border-orange-200" },
-            "心智圖法": { bg: "bg-lime-50 text-lime-600 border border-lime-200" },
+            "內容創作": { bg: "bg-blue-100/70 text-slate-700 border border-blue-200/60" },
+            "筆記精煉": { bg: "bg-purple-100/70 text-slate-700 border border-purple-200/60" },
+            "程式應用": { bg: "bg-emerald-100/70 text-slate-700 border border-emerald-200/60" },
+            "簡報表達": { bg: "bg-amber-100/70 text-slate-700 border border-amber-200/60" },
+            "程式生成": { bg: "bg-cyan-100/70 text-slate-700 border border-cyan-200/60" },
+            "文本優化": { bg: "bg-indigo-100/70 text-slate-700 border border-indigo-200/60" },
+            "英文校正": { bg: "bg-teal-100/70 text-slate-700 border border-teal-200/60" },
+            "專案企劃": { bg: "bg-rose-100/70 text-slate-700 border border-rose-200/60" },
+            "圖片生成": { bg: "bg-violet-100/70 text-slate-700 border border-violet-200/60" },
+            "筆記整理": { bg: "bg-fuchsia-100/70 text-slate-700 border border-fuchsia-200/60" },
+            "資訊整理": { bg: "bg-orange-100/70 text-slate-700 border border-orange-200/60" },
+            "心智圖法": { bg: "bg-lime-100/70 text-slate-700 border border-lime-200/60" },
         };
 
         // 1. 初始化分類 Tabs 導航
         function renderTabs() {
-            // 先取得資料中包含的所有分類，並跟 definedCategories 合併
             const dynamicCategories = new Set(["全部", ...definedCategories]);
             promptsData.forEach(item => {
-                if(item.category) dynamicCategories.add(item.category);
+                if (item.category) dynamicCategories.add(item.category);
             });
 
             tabsContainer.innerHTML = "";
             Array.from(dynamicCategories).forEach(cat => {
                 const isSelected = cat === activeCategory;
                 const button = document.createElement("button");
+                // 改用莫蘭迪藍主色 [#5a738e] 作為選取狀態
                 button.className = `tab-btn px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 shadow-sm border ${
                     isSelected 
-                        ? "bg-blue-600 text-white border-blue-600" 
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-600"
+                        ? "bg-[#5a738e] text-white border-[#5a738e]" 
+                        : "bg-white/80 text-slate-600 border-slate-200 hover:bg-[#5a738e]/10 hover:text-[#5a738e]"
                 }`;
                 button.textContent = cat;
                 button.dataset.category = cat;
                 button.addEventListener("click", () => {
                     activeCategory = cat;
                     document.querySelectorAll(".tab-btn").forEach(btn => {
+                        const btnSelected = btn.dataset.category === activeCategory;
                         btn.className = `tab-btn px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 shadow-sm border ${
-                            btn.dataset.category === activeCategory 
-                                ? "bg-blue-600 text-white border-blue-600" 
-                                : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-600"
+                            btnSelected 
+                                ? "bg-[#5a738e] text-white border-[#5a738e]" 
+                                : "bg-white/80 text-slate-600 border-slate-200 hover:bg-[#5a738e]/10 hover:text-[#5a738e]"
                         }`;
                     });
                     renderCards();
@@ -260,7 +253,6 @@
 
         // 2. 渲染卡片 Grid
         function renderCards() {
-            // 過濾邏輯
             const filtered = promptsData.filter(item => {
                 const matchesCategory = activeCategory === "全部" || item.category === activeCategory;
                 const matchesSearch = !searchQuery || 
@@ -270,7 +262,6 @@
                 return matchesCategory && matchesSearch;
             });
 
-            // 更新數據統計
             totalCountSpan.textContent = promptsData.length;
             filteredCountSpan.textContent = filtered.length;
 
@@ -287,16 +278,14 @@
 
             cardsGrid.innerHTML = "";
             filtered.forEach(item => {
-                // 取得對應分類的顏色，未定義則使用預設灰色
-                const colors = categoryColorMap[item.category] || { bg: "bg-slate-50 text-slate-600 border border-slate-200" };
+                const colors = categoryColorMap[item.category] || { bg: "bg-slate-100 text-slate-600 border border-slate-200" };
                 
                 const card = document.createElement("div");
-                // 完美還原截圖：頂部有明顯的紫色橫條、卡片全白底、四周微陰影
-                card.className = "bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-100 hover:border-slate-200 transition-all duration-300 flex flex-col overflow-hidden relative group";
+                card.className = "bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200/50 hover:border-slate-300 transition-all duration-300 flex flex-col overflow-hidden relative group";
                 
-                // 頂部紫色線條 (4px)
+                // 頂部紫色線條 (完美還原截圖)
                 const topBar = document.createElement("div");
-                topBar.className = "h-[4px] bg-gradient-to-r from-purple-500 to-indigo-500 w-full";
+                topBar.className = "h-[4px] bg-gradient-to-r from-purple-500 to-indigo-400 w-full";
                 card.appendChild(topBar);
 
                 // 卡片主體
@@ -316,11 +305,9 @@
                 // Prompt 顯示區域（灰底圓角容器，固定高度 + 內部捲軸，完美重現排版）
                 const promptBox = document.createElement("div");
                 promptBox.className = "bg-slate-50 border border-slate-100 rounded-xl p-4 text-xs text-slate-600 font-normal leading-relaxed h-[180px] overflow-y-auto custom-scrollbar mb-5 whitespace-pre-wrap select-all relative";
-                
-                // 格式化展示 Prompt（將換行符替換為 <br> 以維持美觀）
                 promptBox.textContent = item.prompt || "";
 
-                // 按鈕 (複製 Prompt)
+                // 按鈕 (複製 Prompt) - 採用乾淨、高飽和對比的標準藍色，確保點擊引導顯著
                 const copyBtn = document.createElement("button");
                 copyBtn.className = "w-full py-2.5 bg-[#0074e8] hover:bg-blue-600 text-white font-bold text-sm rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 mt-auto";
                 copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> 複製 Prompt`;
@@ -422,14 +409,12 @@
                 if (rows.length < 2) throw new Error("試算表無資料或結構不合");
 
                 // 分析試算表欄位索引
-                // 找出最貼近「分類」、「名稱/標題」、「提示詞/Prompt」的欄位
                 const headers = rows[0].map(h => h.toLowerCase());
                 
                 let categoryIdx = headers.findIndex(h => h.includes("分類") || h.includes("category") || h.includes("類別") || h.includes("tag"));
                 let titleIdx = headers.findIndex(h => h.includes("名稱") || h.includes("title") || h.includes("標題") || h.includes("name"));
                 let promptIdx = headers.findIndex(h => h.includes("提示詞") || h.includes("prompt") || h.includes("內容") || h.includes("content"));
 
-                // 如果完全找不到，則預設 0=分類, 1=標題, 2=Prompt
                 if (categoryIdx === -1) categoryIdx = 0;
                 if (titleIdx === -1) titleIdx = 1;
                 if (promptIdx === -1) promptIdx = 2;
@@ -437,7 +422,6 @@
                 const parsedData = [];
                 for (let i = 1; i < rows.length; i++) {
                     const r = rows[i];
-                    // 確保必要欄位有資料
                     if (r[titleIdx] || r[promptIdx]) {
                         parsedData.push({
                             category: r[categoryIdx] || "內容創作",
